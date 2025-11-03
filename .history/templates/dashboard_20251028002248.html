@@ -1,0 +1,19 @@
+<h2>Pending Help Requests</h2>
+{% for req in requests %}
+<div style="margin-bottom: 1em; border: 1px solid gray; padding: 1em">
+  <p><strong>Question:</strong> {{ req["question"] }}</p>
+  <p><strong>Caller ID:</strong> {{ req["caller_id"] }}</p>
+  <form method="post" action="/resolve">
+    <input type="hidden" name="request_id" value="{{ req['request_id'] }}" />
+    <textarea
+      name="response"
+      placeholder="Your response..."
+      rows="3"
+      cols="50"
+      required
+    ></textarea
+    ><br />
+    <button type="submit">Submit Answer</button>
+  </form>
+</div>
+{% endfor %}
